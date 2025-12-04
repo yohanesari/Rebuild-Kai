@@ -1,0 +1,369 @@
+.booking-page {
+  background-color: #f5f7fa;
+  min-height: 100vh;
+  padding-bottom: 50px;
+}
+
+/* Search Summary Header */
+.search-summary {
+  background: white;
+  padding: 20px 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  margin-bottom: 20px;
+}
+
+.summary-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.summary-route {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.route-text {
+  color: #1a1a1a;
+}
+
+.summary-details {
+  color: #666;
+  font-size: 14px;
+}
+
+.btn-cari {
+  background: #0f5ca9;
+  color: white;
+  border: none;
+  padding: 10px 30px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn-cari:hover {
+  background: #0052cc;
+}
+
+/* Filter Section */
+.filter-section {
+  background: white;
+  padding: 15px 0;
+  margin-bottom: 15px;
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  background: white;
+  border: 1px solid #e0e0e0;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-btn:hover {
+  border-color: #0f5ca9;
+  color: #0f5ca9;
+}
+
+/* Info Banner */
+.info-banner {
+  background: #e3f2fd;
+  padding: 15px 0;
+  margin-bottom: 15px;
+}
+
+.info-content {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 10px;
+}
+
+.info-content i:first-child {
+  color: #0f5ca9;
+  font-size: 24px;
+}
+
+.info-content strong {
+  display: block;
+  color: #1a1a1a;
+  margin-bottom: 5px;
+}
+
+.info-content p {
+  color: #666;
+  margin: 0;
+  font-size: 14px;
+}
+
+.info-content i:last-child {
+  margin-left: auto;
+  color: #666;
+}
+
+/* Refund Info */
+.refund-info {
+  background: white;
+  padding: 20px 0;
+  margin-bottom: 20px;
+}
+
+.refund-content {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 15px;
+  border: 2px solid #4caf50;
+  border-radius: 12px;
+}
+
+.refund-badge {
+  background: linear-gradient(135deg, #4caf50, #45a049);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.badge-100 {
+  color: white;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.refund-content strong {
+  display: block;
+  color: #1a1a1a;
+  margin-bottom: 5px;
+  font-size: 16px;
+}
+
+.refund-content p {
+  color: #666;
+  margin: 0;
+  font-size: 14px;
+}
+
+/* Train List */
+.train-list {
+  padding: 0;
+}
+
+.train-card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  transition: box-shadow 0.3s;
+}
+
+.train-card:hover {
+  box-shadow: 0 4px 16px #f18200;
+
+}
+
+.train-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.train-info h3 {
+  color: #1a1a1a;
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+}
+
+.train-class {
+  color: #666;
+  font-size: 14px;
+  margin: 0;
+}
+
+.train-class span {
+  color: #999;
+}
+
+.train-price {
+  text-align: right;
+}
+
+.price {
+  color: #f18200;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.price-unit {
+  color: #999;
+  font-size: 14px;
+}
+
+/* Train Schedule */
+.train-schedule {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 24px;
+}
+
+.schedule-time {
+  text-align: left;
+}
+
+.schedule-time .time {
+  font-size: 24px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 0 0 8px 0;
+}
+
+.schedule-time .station {
+  color: #666;
+  font-size: 14px;
+  margin: 0;
+}
+
+.schedule-line {
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding: 0 20px;
+}
+
+.line-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid #0f5ca9;
+  background: white;
+  flex-shrink: 0;
+}
+
+.line-dot.filled {
+  background: #0f5ca9;
+}
+
+.line-bar {
+  height: 2px;
+  background: #e0e0e0;
+  flex: 1;
+  margin: 0 8px;
+}
+
+.line-duration {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #f5f7fa;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  color: #666;
+  white-space: nowrap;
+}
+
+.train-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.btn-detail {
+  background: transparent;
+  color: #0f5ca9;
+  border: 1px solid #0f5ca9;
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+
+.btn-detail:hover {
+  background: #0f5ca9;
+  color: white;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .train-schedule {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .schedule-line {
+    flex-direction: column;
+    padding: 16px 0;
+  }
+
+  .line-bar {
+    height: 40px;
+    width: 2px;
+    margin: 8px 0;
+  }
+
+  .line-duration {
+    position: static;
+    transform: none;
+    margin: 8px 0;
+  }
+
+  .train-actions {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .summary-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .filter-buttons {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 10px;
+  }
+
+  .train-header {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .train-price {
+    text-align: left;
+  }
+
+  .price {
+    font-size: 20px;
+  }
+}

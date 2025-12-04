@@ -1,0 +1,38 @@
+.App {
+  position: relative;
+}
+
+/* Header dengan overlay navbar (untuk Landing & Login) */
+.App-header.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: transparent;
+}
+
+/* Header normal (untuk halaman lain) */
+.App-header.normal {
+  position: relative;
+  z-index: 100;
+}
+
+.App-body {
+  position: relative;
+  min-height: 100vh; 
+}
+
+/* Untuk halaman dengan overlay navbar, body dimulai dari atas */
+.App-body.with-overlay {
+  padding-top: 0;
+}
+
+/* Untuk halaman normal, beri spacing top agar tidak tertutup navbar */
+.App-body.normal {
+  padding-top: 0;
+}
+
+.App-footer {
+  margin-top: auto;
+}

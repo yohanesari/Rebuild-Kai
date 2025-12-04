@@ -1,0 +1,215 @@
+@import url('https://fonts.googleapis.com/css2?family=BBH+Sans+Bartle&family=Bitcount+Grid+Single:wght@100..900&family=Momo+Signature&display=swap');
+
+.navbar-brand {
+  font-family: "Momo Signature", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* === NAVBAR OVERLAY (untuk Landing & Login) === */
+.navbar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 999;
+}
+
+.navbar-gradien {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.7) 0%,
+    rgba(255, 255, 255, 0.25) 40%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+/* === NAVBAR SOLID (untuk halaman lain seperti Booking) === */
+.navbar-solid {
+  position: relative;
+}
+
+/* Nav link untuk navbar solid */
+.navbar-solid .nav-link {
+  color: #0f5ca9;
+}
+
+.navbar-solid .nav-link:hover {
+  color: #f18200;
+}
+
+.logo img {
+  height: 40px;
+}
+
+.navbar-toggler {
+  border-color: rgba(15, 92, 169, 0.5);
+}
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(15, 92, 169, 0.85)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+.navbar-nav .nav-item {
+  padding: 0 2rem;
+}
+
+.nav-link {
+  color: white;
+  font-weight: 400;
+  transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #f18200;
+}
+
+/* Desktop Mega Menu */
+.mega-dropdown {
+  position: relative;
+}
+
+.mega-dropdown:hover .mega-menu {
+  display: flex !important;
+  opacity: 1;
+  visibility: visible;
+}
+
+.mega-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: url("./assets/bg_menu.jpg");
+  background-size: cover;
+  background-position: center;
+  padding: 2rem;
+  min-width: 800px;
+  z-index: 1000;
+  border-radius: 0 0 8px 8px;
+  gap: 2rem;
+}
+
+.mega-menu.show {
+  display: flex;
+  gap: 2rem;
+}
+
+.mega-column {
+  flex: 1;
+}
+
+.mega-column h5 {
+  color: white;
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid white;
+}
+
+.mega-column a {
+  display: block;
+  color: white;
+  text-decoration: none;
+  padding: 0.5rem 0;
+  font-size: 0.85rem;
+  transition: all 0.2s ease;
+}
+
+.mega-column a:hover {
+  color: #0f5ca9;
+  padding-left: 0.5rem;
+}
+
+.mega-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.mega-image img {
+  opacity: 0.1;
+}
+
+/* Mobile Menu Styles */
+.mobile-submenu {
+  display: none;
+  background: url("./assets/bg_menu.jpg");
+  background-size: cover; 
+  background-position: center; 
+  background-repeat: no-repeat;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.mobile-submenu.show {
+  display: block;
+}
+
+.mobile-submenu-item {
+  border-left: 3px solid rgba(255,255,255,0.3);
+}
+
+.mobile-submenu-header {
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.75rem 1rem 0.5rem 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.mobile-submenu-link {
+  display: block;
+  color: white;
+  text-decoration: none;
+  padding: 0.6rem 1rem 0.6rem 1.5rem;
+  font-size: 0.85rem;
+  transition: all 0.2s ease;
+  border-left: 3px solid transparent;
+}
+
+.mobile-submenu-link:hover {
+  background-color: rgba(255,255,255,0.1);
+  border-left-color: #0f5ca9;
+}
+
+.nav-link-with-arrow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.arrow-icon {
+  transition: transform 0.3s ease;
+  font-size: 1.2rem;
+}
+
+.arrow-icon.rotated {
+  transform: rotate(90deg);
+}
+
+/* Hide mega menu on mobile */
+@media (max-width: 767px) {
+  .mega-menu {
+    display: none !important;
+  }
+  
+  .nav-link {
+    border-bottom: 1px solid rgba(15, 92, 169, 0.1);
+  }
+  
+  .navbar-toggler {
+    border-color: rgba(15, 92, 169, 0.5);
+  }
+}
+
+/* Show mega menu only on desktop */
+@media (min-width: 768px) {
+  .mobile-submenu {
+    display: none !important;
+  }
+}

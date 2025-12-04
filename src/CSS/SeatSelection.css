@@ -1,0 +1,543 @@
+.seat-selection-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+.seat-header {
+  background: white;
+  z-index: 100;
+}
+
+.btn-back {
+  background: none;
+  border: none;
+  color: #6c757d;
+  font-size: 0.95rem;
+  padding: 0.25rem 0.5rem;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.btn-back:hover {
+  color: #495057;
+}
+
+.seat-card {
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.seat-card:hover {
+  box-shadow: 0 8px 12px rgba(0, 0, 0, 0.1);
+}
+
+.card-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 1rem;
+}
+
+/* Journey Info Horizontal */
+.journey-info-horizontal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.journey-point {
+  flex: 1;
+}
+
+.journey-point .time {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 0.25rem;
+}
+
+.journey-point .station {
+  font-size: 0.95rem;
+  color: #6c757d;
+  margin-bottom: 0.25rem;
+}
+
+.journey-connector {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 1rem;
+}
+
+.connector-line {
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(to right, #3498db, #2ecc71);
+  margin-bottom: 0.5rem;
+  position: relative;
+}
+
+.connector-line::before,
+.connector-line::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #3498db;
+  border-radius: 50%;
+  top: -3px;
+}
+
+.connector-line::before {
+  left: 0;
+}
+
+.connector-line::after {
+  right: 0;
+  background: #2ecc71;
+}
+
+.journey-connector i {
+  font-size: 1rem;
+  color: #95a5a6;
+}
+
+/* Wagon Selector */
+.wagon-selector {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.wagon-btn {
+  flex: 1;
+  min-width: 100px;
+  padding: 0.75rem 1.5rem;
+  border: 2px solid #e0e0e0;
+  background: white;
+  border-radius: 12px;
+  font-weight: 600;
+  color: #6c757d;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.wagon-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s;
+}
+
+.wagon-btn:hover::before {
+  left: 100%;
+}
+
+.wagon-btn:hover {
+  border-color: #3498db;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(52, 152, 219, 0.2);
+}
+
+.wagon-btn.active {
+  background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+  border-color: #3498db;
+  color: white;
+  box-shadow: 0 4px 12px rgba(52, 152, 219, 0.4);
+  transform: scale(1.05);
+}
+
+/* Seat Legend */
+.seat-legend {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.legend-box {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 2px solid #dee2e6;
+}
+
+.legend-box.available {
+  background: white;
+  border-color: #adb5bd;
+}
+
+.legend-box.occupied {
+  background: #e74c3c;
+  border-color: #e74c3c;
+}
+
+.legend-box.selected {
+  background: #f39c12;
+  border-color: #f39c12;
+}
+
+/* Train Container */
+.train-container {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 24px;
+  padding: 2rem;
+  position: relative;
+  overflow-x: auto;
+}
+
+.train-front,
+.train-back {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 60px;
+  background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+}
+
+.train-front {
+  left: 0;
+  border-radius: 24px 0 0 24px;
+}
+
+.train-front span {
+  transform: rotate(-90deg);
+  white-space: nowrap;
+}
+
+.train-back {
+  right: 0;
+  border-radius: 0 24px 24px 0;
+}
+
+.train-back span {
+  transform: rotate(90deg);
+  white-space: nowrap;
+}
+
+.seats-wrapper {
+  margin: 0 70px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 1.5rem;
+  backdrop-filter: blur(10px);
+}
+
+.seats-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.seat-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.row-label {
+  width: 40px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: white;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.seats-in-row {
+  display: flex;
+  gap: 0.5rem;
+  flex: 1;
+  justify-content: center;
+}
+
+.seat {
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.seat.available {
+  background: white;
+  border: 2px solid #e0e0e0;
+  color: #6c757d;
+}
+
+.seat.available:hover {
+  transform: scale(1.15) translateY(-2px);
+  box-shadow: 0 6px 12px rgba(52, 152, 219, 0.3);
+  border-color: #3498db;
+  background: #ebf5fb;
+}
+
+.seat.occupied {
+  background: #e74c3c;
+  color: white;
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+.seat.selected {
+  background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+  color: white;
+  border: 2px solid #f39c12;
+  transform: scale(1.1);
+  box-shadow: 0 0 0 4px rgba(243, 156, 18, 0.3);
+  animation: pulse 1.5s infinite;
+}
+
+.seat.selected i {
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 4px rgba(243, 156, 18, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(243, 156, 18, 0.1);
+  }
+}
+
+/* Column Numbers */
+.seat-columns {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.75rem;
+  align-items: center;
+}
+
+.column-spacer {
+  width: 40px;
+}
+
+.column-number {
+  width: 22px;
+  text-align: center;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 600;
+}
+
+/* Selected Seats Info */
+.selected-seats-info {
+  background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+  border: 2px solid #f39c12;
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.info-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #6c757d;
+  margin-bottom: 0.5rem;
+}
+
+.selected-seats-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.seat-badge {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+  color: white;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  box-shadow: 0 2px 4px rgba(243, 156, 18, 0.3);
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Price Breakdown */
+.price-breakdown {
+  margin: 1.5rem 0;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  font-size: 0.95rem;
+  color: #6c757d;
+}
+
+.price-row.total {
+  font-size: 1.1rem;
+  color: #2c3e50;
+  padding-top: 1rem;
+}
+
+.price-row.total strong:last-child {
+  font-size: 1.5rem;
+  background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Sticky Summary */
+.sticky-summary {
+  position: sticky;
+  top: 100px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .train-container {
+    padding: 1rem;
+  }
+
+  .train-front,
+  .train-back {
+    width: 40px;
+  }
+
+  .seats-wrapper {
+    margin: 0 50px;
+    padding: 1rem;
+  }
+
+  .seat {
+    width: 36px;
+    height: 36px;
+    font-size: 0.7rem;
+  }
+
+  .row-label {
+    width: 30px;
+    font-size: 1rem;
+  }
+
+  .column-number {
+    width: 36px;
+    font-size: 0.7rem;
+  }
+
+  .column-spacer {
+    width: 30px;
+  }
+
+  .wagon-btn {
+    min-width: 80px;
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .journey-info-horizontal {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .journey-point {
+    text-align: center;
+  }
+
+  .journey-connector {
+    transform: rotate(90deg);
+    padding: 1rem 0;
+  }
+
+  .sticky-summary {
+    position: static;
+  }
+
+  .seat-legend {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}
+
+/* Button Animations */
+.btn-primary:not(:disabled) {
+  background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+  border: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary:not(:disabled)::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn-primary:not(:disabled):hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.btn-primary:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(52, 152, 219, 0.3);
+}
+
+.btn-outline-secondary {
+  border: 2px solid #dee2e6;
+  color: #6c757d;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.btn-outline-secondary:hover:not(:disabled) {
+  background: #f8f9fa;
+  border-color: #adb5bd;
+  transform: translateY(-2px);
+}
